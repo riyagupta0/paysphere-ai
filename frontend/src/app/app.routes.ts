@@ -35,6 +35,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/organization/organization-page').then((m) => m.OrganizationPage),
       },
+      {
+        path: 'vendors',
+        loadComponent: () => import('./features/vendors/vendors-page').then((m) => m.VendorsPage),
+      },
+      {
+        path: 'catalog',
+        loadComponent: () => import('./features/catalog/catalog-page').then((m) => m.CatalogPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

@@ -8,7 +8,11 @@
     "language": "Language",
     "error": "Error",
     "comingSoon": "Coming soon",
-    "soon": "Soon"
+    "soon": "Soon",
+    "status": "Status",
+    "actions": "Actions",
+    "approve": "Approve",
+    "reject": "Reject"
   },
   "landing": {
     "welcome": "Welcome to PaySphere AI",
@@ -46,6 +50,7 @@
   "nav": {
     "dashboard": "Dashboard",
     "organization": "Organization",
+    "catalog": "Catalog",
     "procurement": "Procurement",
     "vendors": "Vendors",
     "finance": "Finance",
@@ -54,6 +59,44 @@
     "ai": "AI",
     "reports": "Reports",
     "audit": "Audit"
+  },
+  "vendors": {
+    "title": "Vendors",
+    "subtitle": "Onboard and manage your suppliers.",
+    "onboard": "Onboard vendor",
+    "onboarded": "Vendor onboarded",
+    "approved": "Vendor approved",
+    "none": "No vendors yet",
+    "noneHint": "Onboard your first supplier to get started.",
+    "name": "Vendor",
+    "legalName": "Legal name",
+    "displayName": "Display name",
+    "taxId": "GSTIN / Tax ID",
+    "email": "Email",
+    "phone": "Phone",
+    "city": "City",
+    "rating": "Rating",
+    "onTime": "On-time %"
+  },
+  "catalog": {
+    "title": "Product Catalog",
+    "subtitle": "Search and manage products across your vendors.",
+    "addProduct": "Add product",
+    "created": "Product created",
+    "search": "Search",
+    "searchPlaceholder": "Search products by name or description…",
+    "category": "Category",
+    "allCategories": "All categories",
+    "none": "No products found",
+    "noneHint": "Try a different search, or add a product.",
+    "product": "Product",
+    "vendor": "Vendor",
+    "selectVendor": "Select a vendor",
+    "price": "Price",
+    "tax": "Tax",
+    "moq": "MOQ",
+    "sku": "SKU",
+    "name": "Name"
   },
   "organization": {
     "title": "Organization",

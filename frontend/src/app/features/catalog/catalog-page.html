@@ -1,0 +1,99 @@
+<app-page-header [title]="'catalog.title' | t" [subtitle]="'catalog.subtitle' | t">
+  <p-button *appHasPermission="'PRODUCT_CREATE'" [label]="'catalog.addProduct' | t" icon="pi pi-plus"
+    severity="primary" (onClick)="openCreate()" />
+</app-page-header>
+
+<!-- Filters -->
+<form [formGroup]="filterForm" (ngSubmit)="search()" class="mb-4 flex flex-wrap items-end gap-2">
+  <div class="flex-1 min-w-[16rem]">
+    <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'catalog.search' | t }}</label>
+    <input pInputText formControlName="q" class="w-full" [placeholder]="'catalog.searchPlaceholder' | t" />
+  </div>
+  <div class="w-56">
+    <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'catalog.category' | t }}</label>
+    <p-select formControlName="categoryId" [options]="categoryOptions()" optionLabel="label" optionValue="value"
+      [showClear]="true" [placeholder]="'catalog.allCategories' | t" styleClass="w-full" (onChange)="search()" />
+  </div>
+  <p-button type="submit" [label]="'catalog.search' | t" icon="pi pi-search" severity="secondary" />
+</form>
+
+@if (loading()) {
+  <app-loading-state [count]="6" />
+} @else if (products().length === 0) {
+  <app-empty-state [title]="'catalog.none' | t" [description]="'catalog.noneHint' | t" />
+} @else {
+  <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <p-table [value]="products()" [paginator]="products().length > 10" [rows]="10"
+      [rowsPerPageOptions]="[10, 25, 50]" styleClass="p-datatable-sm" [tableStyle]="{ 'min-width': '52rem' }">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>{{ 'catalog.product' | t }}</th>
+          <th>{{ 'catalog.vendor' | t }}</th>
+          <th>{{ 'catalog.category' | t }}</th>
+          <th class="text-right">{{ 'catalog.price' | t }}</th>
+          <th class="text-right">{{ 'catalog.tax' | t }}</th>
+          <th class="text-right">{{ 'catalog.moq' | t }}</th>
+          <th>{{ 'common.status' | t }}</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-p>
+        <tr>
+          <td>
+            <div class="font-medium text-slate-800">{{ p.name }}</div>
+            <div class="text-xs text-slate-400">{{ p.sku }}</div>
+          </td>
+          <td class="text-slate-600">{{ p.vendorName || '—' }}</td>
+          <td class="text-slate-600">{{ p.categoryName || '—' }}</td>
+          <td class="text-right font-medium text-slate-800">₹{{ p.price | number: '1.0-2' }}</td>
+          <td class="text-right text-slate-600">{{ p.taxRate }}%</td>
+          <td class="text-right text-slate-600">{{ p.moq }}</td>
+          <td><app-status-badge [status]="p.status" /></td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+}
+
+<p-dialog [header]="'catalog.addProduct' | t" [visible]="dialogVisible()" (visibleChange)="dialogVisible.set($event)"
+  [modal]="true" [style]="{ width: '32rem' }">
+  <form [formGroup]="createForm" (ngSubmit)="submitCreate()" class="space-y-3">
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'catalog.vendor' | t }}</label>
+      <p-select formControlName="vendorId" [options]="vendorOptions()" optionLabel="label" optionValue="value"
+        [placeholder]="'catalog.selectVendor' | t" styleClass="w-full" />
+    </div>
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'catalog.category' | t }}</label>
+      <p-select formControlName="categoryId" [options]="categoryOptions()" optionLabel="label" optionValue="value"
+        [showClear]="true" [placeholder]="'catalog.allCategories' | t" styleClass="w-full" />
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'catalog.sku' | t }}</label>
+        <input pInputText formControlName="sku" class="w-full" />
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'catalog.name' | t }}</label>
+        <input pInputText formControlName="name" class="w-full" />
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-3">
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'catalog.price' | t }} (₹)</label>
+        <p-inputnumber formControlName="price" [min]="0" styleClass="w-full" inputStyleClass="w-full" />
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'catalog.tax' | t }} %</label>
+        <p-inputnumber formControlName="taxRate" [min]="0" [max]="100" styleClass="w-full" inputStyleClass="w-full" />
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'catalog.moq' | t }}</label>
+        <p-inputnumber formControlName="moq" [min]="1" styleClass="w-full" inputStyleClass="w-full" />
+      </div>
+    </div>
+    <div class="flex justify-end gap-2 pt-2">
+      <p-button type="button" [label]="'common.cancel' | t" [text]="true" (onClick)="dialogVisible.set(false)" />
+      <p-button type="submit" [label]="'common.save' | t" [loading]="saving()" severity="primary" />
+    </div>
+  </form>
+</p-dialog>

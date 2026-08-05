@@ -1,0 +1,86 @@
+<app-page-header [title]="'vendors.title' | t" [subtitle]="'vendors.subtitle' | t">
+  <p-button *appHasPermission="'VENDOR_CREATE'" [label]="'vendors.onboard' | t" icon="pi pi-plus"
+    severity="primary" (onClick)="openOnboard()" />
+</app-page-header>
+
+@if (loading()) {
+  <app-loading-state [count]="5" />
+} @else if (vendors().length === 0) {
+  <app-empty-state [title]="'vendors.none' | t" [description]="'vendors.noneHint' | t" />
+} @else {
+  <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <p-table [value]="vendors()" [paginator]="vendors().length > 10" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]"
+      styleClass="p-datatable-sm" [tableStyle]="{ 'min-width': '48rem' }">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>{{ 'vendors.name' | t }}</th>
+          <th>{{ 'vendors.city' | t }}</th>
+          <th>{{ 'vendors.rating' | t }}</th>
+          <th>{{ 'vendors.onTime' | t }}</th>
+          <th>{{ 'common.status' | t }}</th>
+          <th class="text-right">{{ 'common.actions' | t }}</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-v>
+        <tr>
+          <td>
+            <div class="font-medium text-slate-800">{{ v.displayName }}</div>
+            <div class="text-xs text-slate-400">{{ v.legalName }}</div>
+          </td>
+          <td class="text-slate-600">{{ v.city || '—' }}</td>
+          <td class="text-slate-600">★ {{ v.rating }}</td>
+          <td class="text-slate-600">{{ v.onTimeDeliveryRate }}%</td>
+          <td><app-status-badge [status]="v.status" /></td>
+          <td class="text-right">
+            @if (v.status === 'PENDING') {
+              <span *appHasPermission="'VENDOR_APPROVE'" class="inline-flex gap-2">
+                <p-button [label]="'common.approve' | t" size="small" severity="success" (onClick)="approve(v)" />
+                <p-button [label]="'common.reject' | t" size="small" severity="danger" [outlined]="true" (onClick)="reject(v)" />
+              </span>
+            } @else {
+              <span class="text-xs text-slate-300">—</span>
+            }
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+}
+
+<p-dialog [header]="'vendors.onboard' | t" [visible]="dialogVisible()" (visibleChange)="dialogVisible.set($event)"
+  [modal]="true" [style]="{ width: '30rem' }">
+  <form [formGroup]="form" (ngSubmit)="submitOnboard()" class="space-y-3">
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'vendors.legalName' | t }}</label>
+      <input pInputText formControlName="legalName" class="w-full" />
+    </div>
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'vendors.displayName' | t }}</label>
+      <input pInputText formControlName="displayName" class="w-full" />
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'vendors.taxId' | t }}</label>
+        <input pInputText formControlName="taxId" class="w-full" />
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'vendors.city' | t }}</label>
+        <input pInputText formControlName="city" class="w-full" />
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'vendors.email' | t }}</label>
+        <input pInputText formControlName="email" class="w-full" />
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'vendors.phone' | t }}</label>
+        <input pInputText formControlName="phone" class="w-full" />
+      </div>
+    </div>
+    <div class="flex justify-end gap-2 pt-2">
+      <p-button type="button" [label]="'common.cancel' | t" [text]="true" (onClick)="dialogVisible.set(false)" />
+      <p-button type="submit" [label]="'vendors.onboard' | t" [loading]="saving()" severity="primary" />
+    </div>
+  </form>
+</p-dialog>

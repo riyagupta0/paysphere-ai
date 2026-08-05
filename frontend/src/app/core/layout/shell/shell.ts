@@ -14,6 +14,7 @@ import {
   BarChart3,
   ScrollText,
   Building2,
+  Package,
   Menu,
   PanelLeftClose,
   LogOut,
@@ -68,8 +69,9 @@ export class Shell {
   protected readonly nav: NavItem[] = [
     { labelKey: 'nav.dashboard', icon: LayoutDashboard, route: '/app/dashboard', enabled: true },
     { labelKey: 'nav.organization', icon: Building2, route: '/app/organization', enabled: true },
+    { labelKey: 'nav.vendors', icon: Store, route: '/app/vendors', enabled: true },
+    { labelKey: 'nav.catalog', icon: Package, route: '/app/catalog', enabled: true },
     { labelKey: 'nav.procurement', icon: ShoppingCart, route: '/app/procurement', enabled: false },
-    { labelKey: 'nav.vendors', icon: Store, route: '/app/vendors', enabled: false },
     { labelKey: 'nav.finance', icon: Wallet, route: '/app/finance', enabled: false },
     { labelKey: 'nav.inventory', icon: Boxes, route: '/app/inventory', enabled: false },
     { labelKey: 'nav.logistics', icon: Truck, route: '/app/logistics', enabled: false },
