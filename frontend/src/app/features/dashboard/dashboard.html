@@ -1,0 +1,17 @@
+<app-page-header [title]="'dashboard.title' | t" [subtitle]="'dashboard.subtitle' | t" />
+
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  @for (kpi of kpis; track kpi.labelKey) {
+    <app-kpi-card
+      [label]="kpi.labelKey | t"
+      [value]="'—'"
+      [hint]="'dashboard.awaitingData' | t"
+      [icon]="kpi.icon" />
+  }
+</div>
+
+<div class="mt-6">
+  <app-empty-state
+    [title]="'dashboard.noData.title' | t"
+    [description]="'dashboard.noData.description' | t" />
+</div>

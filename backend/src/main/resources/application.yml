@@ -54,3 +54,6 @@ springdoc:
 app:
   api:
     base-path: /api/v1
+  seed:
+    # When true, registered DataSeeder beans run at startup (synthetic demo data).
+    enabled: ${APP_SEED_ENABLED:false}

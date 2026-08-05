@@ -1,0 +1,12 @@
+# Overrides applied when SPRING_PROFILES_ACTIVE=docker (app runs inside compose).
+# Connection details come from environment variables set in docker-compose.yml;
+# these defaults target the compose service names.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/paysphere}
+  data:
+    redis:
+      url: ${REDIS_URL:redis://redis:6379}
+  mail:
+    host: ${MAIL_HOST:mailhog}
+    port: ${MAIL_PORT:1025}

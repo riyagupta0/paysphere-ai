@@ -5,7 +5,10 @@
     "save": "Save",
     "cancel": "Cancel",
     "search": "Search",
-    "language": "Language"
+    "language": "Language",
+    "error": "Error",
+    "comingSoon": "Coming soon",
+    "soon": "Soon"
   },
   "landing": {
     "welcome": "Welcome to PaySphere AI",
@@ -19,7 +22,35 @@
   "nav": {
     "dashboard": "Dashboard",
     "procurement": "Procurement",
+    "vendors": "Vendors",
     "finance": "Finance",
-    "inventory": "Inventory"
+    "inventory": "Inventory",
+    "logistics": "Logistics",
+    "ai": "AI",
+    "reports": "Reports",
+    "audit": "Audit"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Overview of procurement, finance and operations.",
+    "awaitingData": "Awaiting data",
+    "kpi": {
+      "spend": "Procurement Spend",
+      "activeRfqs": "Active RFQs",
+      "purchaseOrders": "Purchase Orders",
+      "paymentSuccess": "Payment Success Rate"
+    },
+    "noData": {
+      "title": "No data yet",
+      "description": "Dashboards populate from real database queries as the procurement, finance and inventory modules are built in the upcoming phases."
+    }
+  },
+  "errors": {
+    "GENERIC": "Something went wrong. Please try again.",
+    "VALIDATION_ERROR": "Please check the highlighted fields.",
+    "NOT_FOUND": "The requested item was not found.",
+    "FORBIDDEN": "You do not have permission to perform this action.",
+    "CONFLICT": "This action conflicts with the current state.",
+    "INTERNAL_ERROR": "An unexpected error occurred."
   }
 }

@@ -1,4 +1,5 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { LucideAngularModule, ShieldCheck, Bot, Languages, Boxes } from 'lucide-angular';
 
@@ -11,7 +12,7 @@ type BackendState = 'checking' | 'online' | 'offline';
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [ButtonModule, LucideAngularModule, TranslatePipe],
+  imports: [ButtonModule, LucideAngularModule, TranslatePipe, RouterLink],
   templateUrl: './landing.html',
 })
 export class Landing implements OnInit {

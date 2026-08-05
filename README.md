@@ -102,7 +102,7 @@ cd frontend && npx ng test --watch=false
 Delivered incrementally. Current status:
 
 - [x] **Phase 0** — Repository, docs, Docker, Angular + Spring Boot skeletons, CI
-- [ ] Phase 1 — App skeletons wired to DB + seed baseline
+- [x] **Phase 1** — App foundation: backend shared kit (pagination, error hierarchy, tenant-aware base, reference API, seed extension point) + frontend enterprise shell & reusable design-system components
 - [ ] Phase 2 — Auth / JWT / RBAC / permissions
 - [ ] Phase 3 — Multi-tenancy / organizations / departments
 - [ ] Phase 4 — Vendors + catalog
