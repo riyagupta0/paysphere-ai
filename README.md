@@ -1,0 +1,126 @@
+# PaySphere AI — AI-Powered B2B Commerce & Procurement Platform
+
+A multi-tenant B2B commerce, procurement, payments, inventory, logistics, finance and AI
+platform built to enterprise standards — RFQs, quotation comparison, purchase approvals,
+purchase orders, test-mode payments with webhooks/idempotency/refunds, 3-way invoice
+matching, inventory, shipments, English/Hindi i18n, dashboards and AI assistance.
+
+> **Portfolio / demo project.** Payments run in **test/sandbox mode only** — no real money,
+> no real card data. All data is **synthetic**.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Angular 21 (standalone + Signals), TypeScript, Tailwind CSS, PrimeNG, Lucide, Chart.js |
+| Backend | Java 21, Spring Boot 3.5, Spring Security, Spring Data JPA/Hibernate, Bean Validation |
+| Database | PostgreSQL 16 + Flyway |
+| Cache | Redis 7 |
+| Search | PostgreSQL Full-Text Search (abstracted) |
+| Payments | Razorpay Test Mode / MockPaymentProvider |
+| AI | Gemini / Ollama / RuleBasedFallback (behind `AIProvider`) |
+| Email | Resend / Console |
+| Infra | Docker Compose, GitHub Actions; zero-cost deploy via Render + Supabase + Upstash |
+
+## Repository layout
+
+```
+paysphere-ai/
+├── frontend/      Angular 21 app
+├── backend/       Spring Boot app (com.payflow.*), Maven Wrapper
+├── infra/         docker-compose.yml (postgres, redis, mailhog, +apps)
+├── seed-data/     synthetic CSV / JSON datasets (later phases)
+├── database/seed/ regenerable seed scripts (later phases)
+├── docs/          ARCHITECTURE, DATABASE, API, AI, PAYMENTS, SECURITY, DEPLOYMENT, CONTRIBUTING
+└── .github/workflows/  CI
+```
+
+## Prerequisites
+
+- **Docker Desktop** (for PostgreSQL + Redis + MailHog)
+- **Node 22 LTS** (Angular 21)
+- **JDK 21+** (Maven is provided via the wrapper — no separate install)
+
+## Quick start (local)
+
+```bash
+# 1. Clone
+git clone https://github.com/riyagupta0/paysphere-ai.git
+cd paysphere-ai
+
+# 2. Environment
+cp .env.example .env        # adjust if needed; defaults work locally
+
+# 3. Start infrastructure (Postgres, Redis, MailHog)
+docker compose -f infra/docker-compose.yml up -d
+
+# 4. Backend  ->  http://localhost:8080
+cd backend
+./mvnw spring-boot:run       # Windows: mvnw.cmd spring-boot:run
+
+# 5. Frontend ->  http://localhost:4200
+cd ../frontend
+npm install
+npm start
+```
+
+### Verify
+
+- Backend health:  `http://localhost:8080/actuator/health` → `{"status":"UP"}`
+- Ping:            `http://localhost:8080/api/v1/ping`
+- Swagger UI:      `http://localhost:8080/swagger-ui.html`
+- Frontend:        `http://localhost:4200` (toggle English/हिन्दी; backend status shows **Online**)
+- MailHog UI:      `http://localhost:8025`
+
+### Full stack in Docker (optional)
+
+```bash
+docker compose -f infra/docker-compose.yml --profile apps up -d --build
+# frontend -> http://localhost:4200   backend -> http://localhost:8080
+```
+
+## Testing
+
+```bash
+# Backend (Testcontainers integration tests need Docker running)
+cd backend && ./mvnw verify
+
+# Frontend
+cd frontend && npx ng test --watch=false
+```
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [API](docs/API.md)
+- [AI](docs/AI.md) · [Payments](docs/PAYMENTS.md) · [Security](docs/SECURITY.md)
+- [Deployment](docs/DEPLOYMENT.md) · [Contributing](docs/CONTRIBUTING.md)
+
+## Build phases
+
+Delivered incrementally. Current status:
+
+- [x] **Phase 0** — Repository, docs, Docker, Angular + Spring Boot skeletons, CI
+- [ ] Phase 1 — App skeletons wired to DB + seed baseline
+- [ ] Phase 2 — Auth / JWT / RBAC / permissions
+- [ ] Phase 3 — Multi-tenancy / organizations / departments
+- [ ] Phase 4 — Vendors + catalog
+- [ ] Phase 5 — Purchase requests + approval
+- [ ] Phase 6 — RFQ + quotations + comparison
+- [ ] Phase 7 — Purchase orders
+- [ ] Phase 8–9 — Payments (Mock + Razorpay Test, webhooks, idempotency, refunds)
+- [ ] Phase 10 — Invoices + 3-way match + reconciliation
+- [ ] Phase 11–13 — Inventory, logistics, notifications/chat
+- [ ] Phase 14–18 — AI provider + features
+- [ ] Phase 19–25 — i18n, dashboards/reports, hardening, tests, CI/CD, deploy, portfolio
+
+## Known limitations
+
+- Free-tier hosting (Render) sleeps on inactivity → cold starts on the public demo.
+- Supabase free Postgres is ~500 MB → seed data is kept small.
+- AI uses local Ollama or Gemini free tier; a deterministic fallback runs when neither is available.
+
+## License
+
+[MIT](LICENSE)

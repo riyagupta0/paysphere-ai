@@ -1,0 +1,85 @@
+<div class="min-h-screen flex flex-col">
+  <!-- Top bar -->
+  <header class="flex items-center justify-between px-6 py-4 bg-white border-b border-slate-200">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500 text-white font-bold">P</span>
+      <span class="text-lg font-semibold text-slate-800">{{ 'common.appName' | t }}</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <lucide-icon [img]="icons.Languages" [size]="18" class="text-slate-500"></lucide-icon>
+      @for (lang of i18n.languages; track lang.code) {
+        <button
+          type="button"
+          (click)="switchLanguage(lang.code)"
+          class="px-3 py-1 rounded-md text-sm transition-colors"
+          [class.bg-brand-500]="i18n.currentLang() === lang.code"
+          [class.text-white]="i18n.currentLang() === lang.code"
+          [class.text-slate-600]="i18n.currentLang() !== lang.code"
+          [class.hover:bg-slate-100]="i18n.currentLang() !== lang.code">
+          {{ lang.label }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="flex-1 flex flex-col items-center justify-center text-center px-6 py-16">
+    <span class="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700">
+      <lucide-icon [img]="icons.Bot" [size]="16"></lucide-icon>
+      {{ 'common.tagline' | t }}
+    </span>
+
+    <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+      {{ 'landing.welcome' | t }}
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg text-slate-600">
+      {{ 'landing.intro' | t }}
+    </p>
+
+    <div class="mt-8 flex items-center gap-3">
+      <p-button [label]="'landing.getStarted' | t" severity="primary" size="large"></p-button>
+    </div>
+
+    <!-- Feature chips -->
+    <div class="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3 max-w-3xl w-full">
+      <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left">
+        <lucide-icon [img]="icons.ShieldCheck" [size]="22" class="text-brand-500"></lucide-icon>
+        <span class="text-sm font-medium text-slate-700">RBAC · Multi-tenant · Audited</span>
+      </div>
+      <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left">
+        <lucide-icon [img]="icons.Boxes" [size]="22" class="text-brand-500"></lucide-icon>
+        <span class="text-sm font-medium text-slate-700">RFQ · PO · Payments · Inventory</span>
+      </div>
+      <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left">
+        <lucide-icon [img]="icons.Bot" [size]="22" class="text-brand-500"></lucide-icon>
+        <span class="text-sm font-medium text-slate-700">AI vendor scoring · invoice OCR</span>
+      </div>
+    </div>
+
+    <!-- Backend status (proves end-to-end wiring) -->
+    <div class="mt-10 flex items-center gap-2 text-sm">
+      <span class="text-slate-500">{{ 'landing.backendStatus' | t }}:</span>
+      @switch (backend()) {
+        @case ('checking') {
+          <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-600">
+            {{ 'landing.checking' | t }}
+          </span>
+        }
+        @case ('online') {
+          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-medium text-emerald-700">
+            ● {{ 'landing.online' | t }}
+          </span>
+        }
+        @case ('offline') {
+          <span class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 font-medium text-amber-700">
+            ● {{ 'landing.offline' | t }}
+          </span>
+        }
+      }
+    </div>
+  </main>
+
+  <footer class="px-6 py-4 text-center text-xs text-slate-400">
+    PaySphere AI · Phase 0 skeleton · synthetic demo data only
+  </footer>
+</div>

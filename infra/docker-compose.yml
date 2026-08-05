@@ -1,0 +1,87 @@
+# =============================================================================
+# PaySphere AI - local development stack
+#
+#   Infra only (default):   docker compose -f infra/docker-compose.yml up -d
+#     -> postgres, redis, mailhog   (run backend via mvnw, frontend via ng serve)
+#
+#   Full stack incl. apps:  docker compose -f infra/docker-compose.yml --profile apps up -d --build
+# =============================================================================
+
+name: paysphere
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: paysphere-postgres
+    environment:
+      POSTGRES_DB: paysphere
+      POSTGRES_USER: paysphere
+      POSTGRES_PASSWORD: paysphere
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paysphere -d paysphere"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: paysphere-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: paysphere-mailhog
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Web UI
+    logging:
+      driver: none
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: paysphere-backend
+    profiles: ["apps"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/paysphere
+      DB_USERNAME: paysphere
+      DB_PASSWORD: paysphere
+      REDIS_URL: redis://redis:6379
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+      SPRING_PROFILES_ACTIVE: docker
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: paysphere-frontend
+    profiles: ["apps"]
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  postgres-data:
+  redis-data:

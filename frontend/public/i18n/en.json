@@ -1,0 +1,25 @@
+{
+  "common": {
+    "appName": "PaySphere AI",
+    "tagline": "AI-Powered B2B Commerce & Procurement Platform",
+    "save": "Save",
+    "cancel": "Cancel",
+    "search": "Search",
+    "language": "Language"
+  },
+  "landing": {
+    "welcome": "Welcome to PaySphere AI",
+    "intro": "A multi-tenant B2B procurement platform — RFQs, quotations, purchase orders, payments, inventory, logistics and AI, built to enterprise standards.",
+    "getStarted": "Get Started",
+    "backendStatus": "Backend status",
+    "checking": "Checking…",
+    "online": "Online",
+    "offline": "Offline (start the backend to connect)"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "procurement": "Procurement",
+    "finance": "Finance",
+    "inventory": "Inventory"
+  }
+}

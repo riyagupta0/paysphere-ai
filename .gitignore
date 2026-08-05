@@ -1,0 +1,36 @@
+# ---- Secrets / env ----
+.env
+.env.*
+!.env.example
+
+# ---- Java / Maven ----
+backend/target/
+*.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# ---- Node / Angular ----
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+npm-debug.log*
+yarn-error.log*
+
+# ---- Docker volumes / local data ----
+infra/data/
+*.pid
+
+# ---- IDE / OS ----
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Local tooling state ----
+.claude/settings.local.json
