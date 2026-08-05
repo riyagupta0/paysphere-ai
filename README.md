@@ -81,6 +81,25 @@ docker compose -f infra/docker-compose.yml --profile apps up -d --build
 # frontend -> http://localhost:4200   backend -> http://localhost:8080
 ```
 
+## Demo accounts
+
+Seeded automatically on first run (dev-only credentials). **All share the password `Password123!`.**
+
+| Email | Role |
+|---|---|
+| admin@demo.com | Platform Admin |
+| orgadmin@demo.com | Organization Admin |
+| procurement@demo.com | Procurement Officer |
+| manager@demo.com | Approver / Manager |
+| employee@demo.com | Buyer / Employee |
+| vendor@demo.com | Vendor Admin |
+| finance@demo.com | Finance Officer |
+| warehouse@demo.com | Warehouse Officer |
+| logistics@demo.com | Logistics Officer |
+| auditor@demo.com | Read-only Auditor |
+
+> Development credentials only. Seeding is controlled by `app.seed.enabled` (default `true` locally).
+
 ## Testing
 
 ```bash
@@ -103,7 +122,7 @@ Delivered incrementally. Current status:
 
 - [x] **Phase 0** — Repository, docs, Docker, Angular + Spring Boot skeletons, CI
 - [x] **Phase 1** — App foundation: backend shared kit (pagination, error hierarchy, tenant-aware base, reference API, seed extension point) + frontend enterprise shell & reusable design-system components
-- [ ] Phase 2 — Auth / JWT / RBAC / permissions
+- [x] **Phase 2** — Auth & RBAC: users/roles/permissions, BCrypt, JWT access tokens, refresh-token rotation + revocation, account status + lockout, `@PreAuthorize` method security; Angular login + token interceptor + route/permission guards; seeded demo accounts
 - [ ] Phase 3 — Multi-tenancy / organizations / departments
 - [ ] Phase 4 — Vendors + catalog
 - [ ] Phase 5 — Purchase requests + approval

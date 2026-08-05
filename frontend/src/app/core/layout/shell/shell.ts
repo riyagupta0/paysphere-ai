@@ -15,10 +15,12 @@ import {
   ScrollText,
   Menu,
   PanelLeftClose,
+  LogOut,
   type LucideIconData,
 } from 'lucide-angular';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import { LanguageSelector } from '../../../shared/components/language-selector/language-selector';
+import { AuthService } from '../../auth/auth.service';
 
 interface NavItem {
   labelKey: string;
@@ -40,10 +42,16 @@ interface NavItem {
 })
 export class Shell {
   private readonly router = inject(Router);
+  protected readonly auth = inject(AuthService);
 
-  protected readonly icons = { Menu, PanelLeftClose };
+  protected readonly icons = { Menu, PanelLeftClose, LogOut };
   protected readonly collapsed = signal(false);
   protected readonly mobileOpen = signal(false);
+
+  logout(): void {
+    this.auth.logout();
+    void this.router.navigate(['/login']);
+  }
 
   protected readonly nav: NavItem[] = [
     { labelKey: 'nav.dashboard', icon: LayoutDashboard, route: '/app/dashboard', enabled: true },

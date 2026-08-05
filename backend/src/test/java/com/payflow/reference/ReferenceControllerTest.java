@@ -4,19 +4,21 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.payflow.common.config.SecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * Slice test for the reference endpoints. Imports the (permissive Phase-0)
- * SecurityConfig so the filter chain matches runtime.
+ * Slice test for the reference endpoints. Security filters are disabled here so we
+ * exercise the controller/service directly; auth behaviour is covered by
+ * {@link com.payflow.auth.AuthIntegrationTest}.
  */
-@WebMvcTest(ReferenceController.class)
-@Import({ReferenceService.class, SecurityConfig.class})
+@WebMvcTest(controllers = ReferenceController.class)
+@AutoConfigureMockMvc(addFilters = false)
+@Import(ReferenceService.class)
 class ReferenceControllerTest {
 
     @Autowired

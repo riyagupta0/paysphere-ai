@@ -1,10 +1,11 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/auth.guard';
 
 /**
  * Root routes.
  *  - '' public landing
- *  - '/app' authenticated shell (route guard added in Phase 2) with lazy feature children
- * Feature modules are added under the shell as their phases land.
+ *  - '/login' public login page
+ *  - '/app' authenticated shell (protected by authGuard) with lazy feature children
  */
 export const routes: Routes = [
   {
@@ -12,7 +13,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/landing/landing').then((m) => m.Landing),
   },
   {
+    path: 'login',
+    loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
+  },
+  {
     path: 'app',
+    canActivate: [authGuard],
     loadComponent: () => import('./core/layout/shell/shell').then((m) => m.Shell),
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },

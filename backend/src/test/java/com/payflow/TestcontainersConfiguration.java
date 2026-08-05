@@ -15,11 +15,11 @@ import org.testcontainers.utility.DockerImageName;
  * context-load test; it is added in later phases where Redis behaviour is exercised.
  */
 @TestConfiguration(proxyBeanMethods = false)
-class TestcontainersConfiguration {
+public class TestcontainersConfiguration {
 
     @Bean
     @ServiceConnection
-    PostgreSQLContainer<?> postgresContainer() {
+    public PostgreSQLContainer<?> postgresContainer() {
         return new PostgreSQLContainer<>(DockerImageName.parse("postgres:16-alpine"));
     }
 }

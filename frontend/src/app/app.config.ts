@@ -14,12 +14,13 @@ import Aura from '@primeng/themes/aura';
 import { routes } from './app.routes';
 import { TranslationService } from './core/i18n/translation.service';
 import { errorInterceptor } from './core/http/error.interceptor';
+import { authInterceptor } from './core/auth/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(withFetch(), withInterceptors([errorInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([authInterceptor, errorInterceptor])),
     provideAnimationsAsync(),
     providePrimeNG({
       theme: {

@@ -64,7 +64,28 @@
           <span class="font-medium text-slate-700">{{ activeLabelKey() | t }}</span>
         </nav>
       </div>
-      <app-language-selector />
+      <div class="flex items-center gap-3">
+        <app-language-selector />
+        @if (auth.user(); as user) {
+          <div class="hidden items-center gap-2 border-l border-slate-200 pl-3 sm:flex">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-sm font-semibold text-brand-700">
+              {{ (user.firstName || user.email).charAt(0) }}
+            </span>
+            <div class="leading-tight">
+              <div class="text-sm font-medium text-slate-700">{{ user.firstName }} {{ user.lastName }}</div>
+              <div class="text-xs text-slate-400">{{ user.roles[0] }}</div>
+            </div>
+          </div>
+        }
+        <button
+          type="button"
+          (click)="logout()"
+          class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-slate-600 hover:bg-slate-100"
+          [title]="'auth.logout' | t">
+          <lucide-icon [img]="icons.LogOut" [size]="18"></lucide-icon>
+          <span class="hidden sm:inline">{{ 'auth.logout' | t }}</span>
+        </button>
+      </div>
     </header>
 
     <!-- Content -->

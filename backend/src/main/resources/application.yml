@@ -56,4 +56,11 @@ app:
     base-path: /api/v1
   seed:
     # When true, registered DataSeeder beans run at startup (synthetic demo data).
-    enabled: ${APP_SEED_ENABLED:false}
+    # Enabled by default in local/dev so demo accounts exist immediately.
+    enabled: ${APP_SEED_ENABLED:true}
+  jwt:
+    # HS256 secret (>= 32 bytes). Override via JWT_SECRET in every real environment.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-please-32bytes-minimum!!}
+    access-expiry-seconds: ${JWT_ACCESS_EXPIRY:900}
+    refresh-expiry-seconds: ${JWT_REFRESH_EXPIRY:1209600}
+    issuer: paysphere

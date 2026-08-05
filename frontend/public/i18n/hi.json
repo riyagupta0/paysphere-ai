@@ -19,6 +19,19 @@
     "online": "ऑनलाइन",
     "offline": "ऑफ़लाइन (कनेक्ट करने के लिए बैकएंड शुरू करें)"
   },
+  "auth": {
+    "signInTitle": "साइन इन करें",
+    "signInSubtitle": "अपने खरीद कार्यक्षेत्र तक पहुँचें।",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "signIn": "साइन इन",
+    "logout": "लॉग आउट",
+    "emailInvalid": "मान्य ईमेल पता दर्ज करें।",
+    "passwordRequired": "पासवर्ड आवश्यक है।",
+    "invalidCredentials": "अमान्य ईमेल या पासवर्ड।",
+    "demoTitle": "डेमो खाते",
+    "demoPassword": "पासवर्ड"
+  },
   "nav": {
     "dashboard": "डैशबोर्ड",
     "procurement": "खरीद",

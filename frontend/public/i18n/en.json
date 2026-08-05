@@ -19,6 +19,19 @@
     "online": "Online",
     "offline": "Offline (start the backend to connect)"
   },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signInSubtitle": "Access your procurement workspace.",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "logout": "Log out",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordRequired": "Password is required.",
+    "invalidCredentials": "Invalid email or password.",
+    "demoTitle": "Demo accounts",
+    "demoPassword": "Password"
+  },
   "nav": {
     "dashboard": "Dashboard",
     "procurement": "Procurement",
