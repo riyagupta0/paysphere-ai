@@ -26,12 +26,17 @@ public final class AuthDtos {
             long expiresInSeconds,
             UserProfile user) {}
 
+    public record OrgRef(UUID id, String name) {}
+
     public record UserProfile(
             UUID id,
             String email,
             String firstName,
             String lastName,
             String locale,
+            UUID organizationId,
+            String organizationName,
+            List<OrgRef> organizations,
             List<String> roles,
             List<String> permissions) {}
 }

@@ -1,0 +1,51 @@
+<app-page-header [title]="'organization.title' | t" [subtitle]="'organization.subtitle' | t" />
+
+@if (org(); as o) {
+  <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-medium text-slate-400">{{ 'organization.name' | t }}</div>
+      <div class="mt-1 font-semibold text-slate-800">{{ o.name }}</div>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-medium text-slate-400">{{ 'organization.currency' | t }}</div>
+      <div class="mt-1 font-semibold text-slate-800">{{ o.defaultCurrency }}</div>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-medium text-slate-400">{{ 'organization.locale' | t }}</div>
+      <div class="mt-1 font-semibold text-slate-800">{{ o.locale }}</div>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="text-xs font-medium text-slate-400">{{ 'organization.timezone' | t }}</div>
+      <div class="mt-1 font-semibold text-slate-800">{{ o.timezone }}</div>
+    </div>
+  </div>
+}
+
+<div class="rounded-xl border border-slate-200 bg-white p-5">
+  <div class="mb-4 flex items-center justify-between">
+    <h2 class="text-base font-semibold text-slate-800">{{ 'organization.departments' | t }}</h2>
+  </div>
+
+  <!-- Create (only visible with ORG_UPDATE; backend also enforces it) -->
+  <form *appHasPermission="'ORG_UPDATE'" [formGroup]="form" (ngSubmit)="addDepartment()" class="mb-5 flex items-end gap-2">
+    <div class="flex-1">
+      <label class="mb-1 block text-sm font-medium text-slate-700" for="deptName">{{ 'organization.newDepartment' | t }}</label>
+      <input id="deptName" pInputText formControlName="name" class="w-full" [placeholder]="'organization.deptPlaceholder' | t" />
+    </div>
+    <p-button type="submit" [label]="'common.save' | t" [loading]="saving()" severity="primary" />
+  </form>
+
+  @if (loading()) {
+    <app-loading-state [count]="4" />
+  } @else if (departments().length === 0) {
+    <app-empty-state [title]="'organization.noDepartments' | t" />
+  } @else {
+    <ul class="divide-y divide-slate-100">
+      @for (dept of departments(); track dept.id) {
+        <li class="flex items-center justify-between py-2.5">
+          <span class="text-sm text-slate-700">{{ dept.name }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

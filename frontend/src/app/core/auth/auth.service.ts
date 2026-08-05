@@ -2,7 +2,12 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { API_BASE_URL } from '../api/api';
-import { LoginRequest, TokenResponse, UserProfile } from './auth.models';
+import {
+  LoginRequest,
+  RegisterOrganizationRequest,
+  TokenResponse,
+  UserProfile,
+} from './auth.models';
 
 const ACCESS_KEY = 'paysphere.access';
 const REFRESH_KEY = 'paysphere.refresh';
@@ -24,6 +29,8 @@ export class AuthService {
   readonly user = this._user.asReadonly();
   readonly isAuthenticated = computed(() => this._user() !== null && !!this.accessToken);
   readonly permissions = computed(() => new Set(this._user()?.permissions ?? []));
+  readonly organizations = computed(() => this._user()?.organizations ?? []);
+  readonly activeOrganizationName = computed(() => this._user()?.organizationName ?? null);
 
   get accessToken(): string | null {
     return localStorage.getItem(ACCESS_KEY);
@@ -42,6 +49,19 @@ export class AuthService {
   refresh(): Observable<TokenResponse> {
     return this.http
       .post<TokenResponse>(`${this.baseUrl}/auth/refresh`, { refreshToken: this.refreshToken })
+      .pipe(tap((res) => this.store(res)));
+  }
+
+  register(request: RegisterOrganizationRequest): Observable<TokenResponse> {
+    return this.http
+      .post<TokenResponse>(`${this.baseUrl}/auth/register`, request)
+      .pipe(tap((res) => this.store(res)));
+  }
+
+  /** Switch the active organization; the backend re-issues tokens for the new tenant. */
+  switchOrganization(organizationId: string): Observable<TokenResponse> {
+    return this.http
+      .post<TokenResponse>(`${this.baseUrl}/organizations/switch`, { organizationId })
       .pipe(tap((res) => this.store(res)));
   }
 

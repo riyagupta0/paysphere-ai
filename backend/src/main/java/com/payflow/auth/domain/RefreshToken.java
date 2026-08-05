@@ -45,6 +45,10 @@ public class RefreshToken {
     @Column(name = "replaced_by")
     private UUID replacedBy;
 
+    /** The organization (tenant) this session is scoped to; preserved across rotation. */
+    @Column(name = "selected_org_id")
+    private UUID selectedOrgId;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 

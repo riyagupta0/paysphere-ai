@@ -56,6 +56,11 @@
           severity="primary" />
       </form>
 
+      <p class="mt-5 text-center text-sm text-slate-500">
+        {{ 'auth.noAccount' | t }}
+        <a routerLink="/register" class="font-medium text-brand-600 hover:underline">{{ 'auth.createOne' | t }}</a>
+      </p>
+
       <div class="mt-6 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
         <p class="font-medium text-slate-600">{{ 'auth.demoTitle' | t }}</p>
         <p class="mt-1">admin@demo.com · procurement@demo.com · finance@demo.com …</p>

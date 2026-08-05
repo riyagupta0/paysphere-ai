@@ -22,18 +22,25 @@ public class JwtService {
         this.key = Keys.hmacShaKeyFor(props.secret().getBytes(StandardCharsets.UTF_8));
     }
 
-    /** Build a signed access token carrying the user's id, email and permission codes. */
-    public String generateAccessToken(UUID userId, String email, List<String> permissions) {
+    /**
+     * Build a signed access token carrying the user's id, email, active organization
+     * (nullable) and permission codes.
+     */
+    public String generateAccessToken(UUID userId, String email, UUID organizationId,
+                                      List<String> permissions) {
         Instant now = Instant.now();
-        return Jwts.builder()
+        var builder = Jwts.builder()
                 .issuer(props.issuer())
                 .subject(userId.toString())
                 .claim("email", email)
                 .claim("perms", permissions)
                 .issuedAt(java.util.Date.from(now))
                 .expiration(java.util.Date.from(now.plusSeconds(props.accessExpirySeconds())))
-                .signWith(key)
-                .compact();
+                .signWith(key);
+        if (organizationId != null) {
+            builder.claim("org", organizationId.toString());
+        }
+        return builder.compact();
     }
 
     /** Parse and validate a token; throws if invalid/expired. */

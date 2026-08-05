@@ -30,10 +30,22 @@
     "passwordRequired": "Password is required.",
     "invalidCredentials": "Invalid email or password.",
     "demoTitle": "Demo accounts",
-    "demoPassword": "Password"
+    "demoPassword": "Password",
+    "registerTitle": "Create your organization",
+    "registerSubtitle": "Set up a new workspace and admin account.",
+    "organizationName": "Organization name",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "passwordHint": "At least 8 characters.",
+    "createOrganization": "Create organization",
+    "emailTaken": "An account with this email already exists.",
+    "haveAccount": "Already have an account?",
+    "noAccount": "New to PaySphere?",
+    "createOne": "Create an organization"
   },
   "nav": {
     "dashboard": "Dashboard",
+    "organization": "Organization",
     "procurement": "Procurement",
     "vendors": "Vendors",
     "finance": "Finance",
@@ -42,6 +54,20 @@
     "ai": "AI",
     "reports": "Reports",
     "audit": "Audit"
+  },
+  "organization": {
+    "title": "Organization",
+    "subtitle": "Your organization profile and departments.",
+    "name": "Name",
+    "currency": "Currency",
+    "locale": "Locale",
+    "timezone": "Timezone",
+    "departments": "Departments",
+    "newDepartment": "New department",
+    "deptPlaceholder": "e.g. Procurement",
+    "noDepartments": "No departments yet",
+    "deptCreated": "Department created",
+    "switch": "Switch organization"
   },
   "dashboard": {
     "title": "Dashboard",

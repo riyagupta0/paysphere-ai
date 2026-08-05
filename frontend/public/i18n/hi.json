@@ -30,10 +30,22 @@
     "passwordRequired": "पासवर्ड आवश्यक है।",
     "invalidCredentials": "अमान्य ईमेल या पासवर्ड।",
     "demoTitle": "डेमो खाते",
-    "demoPassword": "पासवर्ड"
+    "demoPassword": "पासवर्ड",
+    "registerTitle": "अपना संगठन बनाएँ",
+    "registerSubtitle": "एक नया कार्यक्षेत्र और व्यवस्थापक खाता सेट करें।",
+    "organizationName": "संगठन का नाम",
+    "firstName": "पहला नाम",
+    "lastName": "उपनाम",
+    "passwordHint": "कम से कम 8 वर्ण।",
+    "createOrganization": "संगठन बनाएँ",
+    "emailTaken": "इस ईमेल से एक खाता पहले से मौजूद है।",
+    "haveAccount": "पहले से खाता है?",
+    "noAccount": "पेस्फीयर पर नए हैं?",
+    "createOne": "संगठन बनाएँ"
   },
   "nav": {
     "dashboard": "डैशबोर्ड",
+    "organization": "संगठन",
     "procurement": "खरीद",
     "vendors": "विक्रेता",
     "finance": "वित्त",
@@ -42,6 +54,20 @@
     "ai": "एआई",
     "reports": "रिपोर्ट",
     "audit": "ऑडिट"
+  },
+  "organization": {
+    "title": "संगठन",
+    "subtitle": "आपका संगठन प्रोफ़ाइल और विभाग।",
+    "name": "नाम",
+    "currency": "मुद्रा",
+    "locale": "लोकेल",
+    "timezone": "समय क्षेत्र",
+    "departments": "विभाग",
+    "newDepartment": "नया विभाग",
+    "deptPlaceholder": "जैसे खरीद",
+    "noDepartments": "अभी कोई विभाग नहीं",
+    "deptCreated": "विभाग बनाया गया",
+    "switch": "संगठन बदलें"
   },
   "dashboard": {
     "title": "डैशबोर्ड",

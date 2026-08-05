@@ -38,7 +38,9 @@ public class UserSeeder implements DataSeeder {
             new DemoUser("finance@demo.com", "Vikram", "Rao", "FINANCE_OFFICER"),
             new DemoUser("warehouse@demo.com", "Sanjay", "Patel", "WAREHOUSE_OFFICER"),
             new DemoUser("logistics@demo.com", "Meera", "Iyer", "LOGISTICS_OFFICER"),
-            new DemoUser("auditor@demo.com", "Anita", "Desai", "AUDITOR"));
+            new DemoUser("auditor@demo.com", "Anita", "Desai", "AUDITOR"),
+            // Admin of the second demo organization (used for tenant-isolation demos).
+            new DemoUser("globex.admin@demo.com", "Vivaan", "Bhatt", "ORG_ADMIN"));
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;

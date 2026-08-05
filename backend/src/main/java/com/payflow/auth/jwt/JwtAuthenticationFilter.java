@@ -1,6 +1,7 @@
 package com.payflow.auth.jwt;
 
 import com.payflow.auth.AuthPrincipal;
+import com.payflow.common.tenant.TenantContext;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -47,19 +48,29 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 Claims claims = jwtService.parse(token);
                 UUID userId = UUID.fromString(claims.getSubject());
                 String email = claims.get("email", String.class);
+                String org = claims.get("org", String.class);
+                UUID organizationId = org == null ? null : UUID.fromString(org);
                 List<String> perms = claims.get("perms", List.class);
                 var authorities = (perms == null ? List.<String>of() : perms).stream()
                         .map(SimpleGrantedAuthority::new)
                         .toList();
                 var authentication = new UsernamePasswordAuthenticationToken(
-                        new AuthPrincipal(userId, email), null, authorities);
+                        new AuthPrincipal(userId, email, organizationId), null, authorities);
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
+                // Establish the tenant for this request from the SIGNED claim.
+                if (organizationId != null) {
+                    TenantContext.set(organizationId);
+                }
             } catch (JwtException | IllegalArgumentException ex) {
                 // Invalid token → leave unauthenticated; protected routes return 401.
                 SecurityContextHolder.clearContext();
             }
         }
-        filterChain.doFilter(request, response);
+        try {
+            filterChain.doFilter(request, response);
+        } finally {
+            TenantContext.clear();
+        }
     }
 }

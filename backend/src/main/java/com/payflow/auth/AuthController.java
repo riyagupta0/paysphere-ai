@@ -50,6 +50,6 @@ public class AuthController {
     @GetMapping("/me")
     @Operation(summary = "Return the authenticated user's profile")
     public UserProfile me(@AuthenticationPrincipal AuthPrincipal principal) {
-        return authService.currentProfile(principal.id());
+        return authService.currentProfile(principal.id(), principal.organizationId());
     }
 }

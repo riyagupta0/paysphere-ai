@@ -63,6 +63,22 @@
           <span class="text-slate-300">/</span>
           <span class="font-medium text-slate-700">{{ activeLabelKey() | t }}</span>
         </nav>
+
+        <!-- Active organization / switcher -->
+        @if (auth.organizations().length > 1) {
+          <select
+            (change)="switchOrg($event)"
+            class="ml-2 hidden rounded-md border border-slate-200 bg-white px-2 py-1 text-sm text-slate-700 sm:block"
+            [title]="'organization.switch' | t">
+            @for (org of auth.organizations(); track org.id) {
+              <option [value]="org.id" [selected]="org.id === auth.user()?.organizationId">{{ org.name }}</option>
+            }
+          </select>
+        } @else if (auth.activeOrganizationName()) {
+          <span class="ml-2 hidden rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-500 sm:inline">
+            {{ auth.activeOrganizationName() }}
+          </span>
+        }
       </div>
       <div class="flex items-center gap-3">
         <app-language-selector />

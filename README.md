@@ -123,7 +123,7 @@ Delivered incrementally. Current status:
 - [x] **Phase 0** — Repository, docs, Docker, Angular + Spring Boot skeletons, CI
 - [x] **Phase 1** — App foundation: backend shared kit (pagination, error hierarchy, tenant-aware base, reference API, seed extension point) + frontend enterprise shell & reusable design-system components
 - [x] **Phase 2** — Auth & RBAC: users/roles/permissions, BCrypt, JWT access tokens, refresh-token rotation + revocation, account status + lockout, `@PreAuthorize` method security; Angular login + token interceptor + route/permission guards; seeded demo accounts
-- [ ] Phase 3 — Multi-tenancy / organizations / departments
+- [x] **Phase 3** — Multi-tenancy: organizations, departments, memberships; tenant context from the signed JWT (never client input); org registration + switching; cross-tenant isolation tests; Angular register page, org switcher, organization/departments screen
 - [ ] Phase 4 — Vendors + catalog
 - [ ] Phase 5 — Purchase requests + approval
 - [ ] Phase 6 — RFQ + quotations + comparison

@@ -13,6 +13,7 @@ import {
   Bot,
   BarChart3,
   ScrollText,
+  Building2,
   Menu,
   PanelLeftClose,
   LogOut,
@@ -53,8 +54,20 @@ export class Shell {
     void this.router.navigate(['/login']);
   }
 
+  switchOrg(event: Event): void {
+    const orgId = (event.target as HTMLSelectElement).value;
+    if (!orgId || orgId === this.auth.user()?.organizationId) {
+      return;
+    }
+    this.auth.switchOrganization(orgId).subscribe({
+      // Reload so all tenant-scoped views refetch under the new organization.
+      next: () => window.location.reload(),
+    });
+  }
+
   protected readonly nav: NavItem[] = [
     { labelKey: 'nav.dashboard', icon: LayoutDashboard, route: '/app/dashboard', enabled: true },
+    { labelKey: 'nav.organization', icon: Building2, route: '/app/organization', enabled: true },
     { labelKey: 'nav.procurement', icon: ShoppingCart, route: '/app/procurement', enabled: false },
     { labelKey: 'nav.vendors', icon: Store, route: '/app/vendors', enabled: false },
     { labelKey: 'nav.finance', icon: Wallet, route: '/app/finance', enabled: false },

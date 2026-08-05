@@ -8,6 +8,7 @@ import com.payflow.iam.domain.User;
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.UUID;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,17 +35,18 @@ public class RefreshTokenService {
     public record Issued(String plaintext, RefreshToken entity) {}
 
     @Transactional
-    public Issued issue(User user) {
+    public Issued issue(User user, UUID organizationId) {
         String plaintext = generateToken();
         RefreshToken token = new RefreshToken();
         token.setUser(user);
         token.setTokenHash(HashUtil.sha256Hex(plaintext));
         token.setExpiresAt(Instant.now().plusSeconds(jwtProperties.refreshExpirySeconds()));
+        token.setSelectedOrgId(organizationId);
         repository.save(token);
         return new Issued(plaintext, token);
     }
 
-    /** Validate + rotate. Returns the user and a freshly issued token. */
+    /** Validate + rotate, preserving the session's organization. */
     @Transactional
     public RotationResult rotate(String presentedToken) {
         RefreshToken existing = repository.findByTokenHash(HashUtil.sha256Hex(presentedToken))
@@ -57,14 +59,21 @@ public class RefreshTokenService {
         }
 
         User user = existing.getUser();
-        Issued next = issue(user);
+        UUID orgId = existing.getSelectedOrgId();
+        Issued next = issue(user, orgId);
         existing.setRevoked(true);
         existing.setReplacedBy(next.entity().getId());
         repository.save(existing);
-        return new RotationResult(user, next.plaintext());
+        return new RotationResult(user, next.plaintext(), orgId);
     }
 
-    public record RotationResult(User user, String newRefreshToken) {}
+    public record RotationResult(User user, String newRefreshToken, UUID organizationId) {}
+
+    /** Revoke every active session for a user (used when switching organizations). */
+    @Transactional
+    public void revokeAll(User user) {
+        repository.revokeAllForUser(user);
+    }
 
     @Transactional
     public void revoke(String presentedToken) {

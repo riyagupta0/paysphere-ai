@@ -1,0 +1,55 @@
+<div class="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8">
+  <div class="w-full max-w-md">
+    <div class="mb-6 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500 font-bold text-white">P</span>
+        <span class="text-lg font-semibold text-slate-800">{{ 'common.appName' | t }}</span>
+      </div>
+      <app-language-selector />
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <h1 class="text-xl font-semibold text-slate-900">{{ 'auth.registerTitle' | t }}</h1>
+      <p class="mt-1 text-sm text-slate-500">{{ 'auth.registerSubtitle' | t }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="mt-6 space-y-4">
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700" for="orgName">{{ 'auth.organizationName' | t }}</label>
+          <input id="orgName" pInputText formControlName="organizationName" class="w-full" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700" for="fn">{{ 'auth.firstName' | t }}</label>
+            <input id="fn" pInputText formControlName="adminFirstName" class="w-full" />
+          </div>
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700" for="ln">{{ 'auth.lastName' | t }}</label>
+            <input id="ln" pInputText formControlName="adminLastName" class="w-full" />
+          </div>
+        </div>
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700" for="email">{{ 'auth.email' | t }}</label>
+          <input id="email" type="email" pInputText formControlName="adminEmail" class="w-full" autocomplete="username" />
+        </div>
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700" for="pwd">{{ 'auth.password' | t }}</label>
+          <p-password inputId="pwd" formControlName="adminPassword" [feedback]="true" [toggleMask]="true"
+            styleClass="w-full" inputStyleClass="w-full" autocomplete="new-password" />
+          <p class="mt-1 text-xs text-slate-400">{{ 'auth.passwordHint' | t }}</p>
+        </div>
+
+        @if (conflict()) {
+          <div class="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{{ 'auth.emailTaken' | t }}</div>
+        }
+
+        <p-button type="submit" [label]="'auth.createOrganization' | t" [loading]="loading()"
+          styleClass="w-full justify-center" severity="primary" />
+      </form>
+
+      <p class="mt-5 text-center text-sm text-slate-500">
+        {{ 'auth.haveAccount' | t }}
+        <a routerLink="/login" class="font-medium text-brand-600 hover:underline">{{ 'auth.signIn' | t }}</a>
+      </p>
+    </div>
+  </div>
+</div>
