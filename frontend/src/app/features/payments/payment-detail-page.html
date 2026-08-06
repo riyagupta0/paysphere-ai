@@ -1,0 +1,78 @@
+<a routerLink="/app/payments" class="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700">
+  <i class="pi pi-arrow-left text-xs"></i> {{ 'payments.backToList' | t }}
+</a>
+
+@if (loading()) {
+  <app-loading-state [count]="6" />
+} @else if (payment(); as p) {
+  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <div class="flex items-center gap-3">
+        <h1 class="text-xl font-semibold text-slate-900">₹{{ p.amount | number: '1.0-2' }}</h1>
+        <app-status-badge [status]="p.status" />
+      </div>
+      <p class="mt-1 font-mono text-xs text-slate-400">{{ p.provider }} · {{ p.providerOrderId }}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      @if (p.status === 'PENDING') {
+        <p-button *appHasPermission="'PAYMENT_VERIFY'" [label]="'payments.simSuccess' | t" severity="success" (onClick)="simulate(true)" />
+        <p-button *appHasPermission="'PAYMENT_VERIFY'" [label]="'payments.simFail' | t" [outlined]="true" severity="danger" (onClick)="simulate(false)" />
+      }
+      @if (p.status === 'CAPTURED' || p.status === 'PARTIALLY_REFUNDED' || p.status === 'SETTLED') {
+        <p-button *appHasPermission="'REFUND_CREATE'" [label]="'payments.refund' | t" [outlined]="true" (onClick)="openRefund()" />
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <h2 class="mb-3 text-base font-semibold text-slate-800">{{ 'payments.attempts' | t }}</h2>
+      @if (p.attempts.length === 0) {
+        <p class="text-sm text-slate-400">{{ 'payments.noAttempts' | t }}</p>
+      } @else {
+        <ul class="space-y-2 text-sm">
+          @for (a of p.attempts; track a.attemptNo) {
+            <li class="flex items-center justify-between border-b border-slate-50 pb-2">
+              <span class="text-slate-600">#{{ a.attemptNo }} · {{ a.createdAt | date: 'short' }}</span>
+              <app-status-badge [status]="a.status" />
+            </li>
+          }
+        </ul>
+      }
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <h2 class="mb-3 text-base font-semibold text-slate-800">{{ 'payments.refunds' | t }}
+        <span class="ml-2 text-sm font-normal text-slate-400">₹{{ p.refundedAmount | number: '1.0-2' }}</span>
+      </h2>
+      @if (p.refunds.length === 0) {
+        <p class="text-sm text-slate-400">{{ 'payments.noRefunds' | t }}</p>
+      } @else {
+        <ul class="space-y-2 text-sm">
+          @for (r of p.refunds; track r.id) {
+            <li class="flex items-center justify-between border-b border-slate-50 pb-2">
+              <span class="text-slate-600">₹{{ r.amount | number: '1.0-2' }} · {{ r.reason }}</span>
+              <app-status-badge [status]="r.status" />
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+}
+
+<p-dialog [header]="'payments.refund' | t" [visible]="refundVisible()" (visibleChange)="refundVisible.set($event)" [modal]="true" [style]="{ width: '26rem' }">
+  <form [formGroup]="refundForm" (ngSubmit)="confirmRefund()" class="space-y-3">
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'payments.amount' | t }} (₹)</label>
+      <p-inputnumber formControlName="amount" [min]="0" styleClass="w-full" inputStyleClass="w-full" />
+    </div>
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'payments.reason' | t }}</label>
+      <input pInputText formControlName="reason" class="w-full" />
+    </div>
+    <div class="flex justify-end gap-2">
+      <p-button type="button" [label]="'common.cancel' | t" [text]="true" (onClick)="refundVisible.set(false)" />
+      <p-button type="submit" [label]="'payments.refund' | t" severity="primary" />
+    </div>
+  </form>
+</p-dialog>

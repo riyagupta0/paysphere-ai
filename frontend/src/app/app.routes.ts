@@ -69,6 +69,14 @@ export const routes: Routes = [
         path: 'purchase-orders/:id',
         loadComponent: () => import('./features/orders/po-detail-page').then((m) => m.PoDetailPage),
       },
+      {
+        path: 'payments',
+        loadComponent: () => import('./features/payments/payments-list-page').then((m) => m.PaymentsListPage),
+      },
+      {
+        path: 'payments/:id',
+        loadComponent: () => import('./features/payments/payment-detail-page').then((m) => m.PaymentDetailPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

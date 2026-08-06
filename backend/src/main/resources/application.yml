@@ -64,3 +64,10 @@ app:
     access-expiry-seconds: ${JWT_ACCESS_EXPIRY:900}
     refresh-expiry-seconds: ${JWT_REFRESH_EXPIRY:1209600}
     issuer: paysphere
+  payment:
+    # mock | razorpay (Razorpay test-mode wiring lands in Phase 9)
+    provider: ${PAYMENT_PROVIDER:mock}
+    razorpay:
+      key-id: ${RAZORPAY_KEY_ID:}
+      key-secret: ${RAZORPAY_KEY_SECRET:}
+      webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}

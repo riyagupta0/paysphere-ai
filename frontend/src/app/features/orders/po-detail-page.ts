@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { MessageService } from 'primeng/api';
 import { StatusBadge } from '../../shared/components/status-badge/status-badge';
@@ -8,6 +8,7 @@ import { LoadingState } from '../../shared/components/loading-state/loading-stat
 import { HasPermissionDirective } from '../../core/auth/has-permission.directive';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PurchaseOrderService, PoDetail } from '../../core/order/purchase-order.service';
+import { PaymentService } from '../../core/payment/payment.service';
 
 @Component({
   selector: 'app-po-detail-page',
@@ -17,7 +18,9 @@ import { PurchaseOrderService, PoDetail } from '../../core/order/purchase-order.
 })
 export class PoDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly service = inject(PurchaseOrderService);
+  private readonly payments = inject(PaymentService);
   private readonly toast = inject(MessageService);
   private readonly i18n = inject(TranslatePipe);
 
@@ -44,6 +47,12 @@ export class PoDetailPage implements OnInit {
         this.po.set(po);
         this.toast.add({ severity: 'success', summary: this.i18n.transform('po.updated') });
       },
+    });
+  }
+
+  pay(): void {
+    this.payments.createOrder(this.id).subscribe({
+      next: (checkout) => void this.router.navigate(['/app/payments', checkout.paymentId]),
     });
   }
 }

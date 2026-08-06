@@ -128,7 +128,8 @@ Delivered incrementally. Current status:
 - [x] **Phase 5** — Purchase requests + configurable multi-step approval workflow (amount tiers → ordered approver roles), audit-log foundation, PR lifecycle state machine, reject-with-reason; Angular PR list + create + detail with approval timeline
 - [x] **Phase 6** — RFQ + quotations + comparison: RFQ lifecycle (draft→publish→award), vendor invitations, versioned quotations, landed-cost comparison; Angular RFQ list + detail (invite, publish, submit quote, compare table, award)
 - [x] **Phase 7** — Purchase orders: PO lifecycle state machine (draft→submitted→approved→sent→acknowledged), generate-from-awarded-quotation, server-side totals; Angular PO list + detail + RFQ→PO handoff
-- [ ] Phase 8–9 — Payments (Mock + Razorpay Test, webhooks, idempotency, refunds)
+- [x] **Phase 8** — Payment abstraction + MockPaymentProvider: `PaymentProvider` interface, server-side amounts, payment state machine, idempotent create-order, attempts, signature-verified idempotent webhooks, full/partial refunds (never exceeds captured); Angular payments list/detail + PO→pay handoff
+- [ ] Phase 9 — Razorpay Test Mode + reconciliation
 - [ ] Phase 10 — Invoices + 3-way match + reconciliation
 - [ ] Phase 11–13 — Inventory, logistics, notifications/chat
 - [ ] Phase 14–18 — AI provider + features

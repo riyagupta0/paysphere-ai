@@ -88,6 +88,26 @@
     "rejectTitle": "Reject request",
     "rejectReason": "Reason (required)"
   },
+  "payments": {
+    "title": "Payments",
+    "subtitle": "Gateway orders, captures, attempts and refunds.",
+    "none": "No payments yet",
+    "noneHint": "Pay an acknowledged purchase order to start.",
+    "provider": "Provider",
+    "amount": "Amount",
+    "refunded": "Refunded",
+    "attempts": "Attempts",
+    "noAttempts": "No attempts recorded.",
+    "refunds": "Refunds",
+    "noRefunds": "No refunds.",
+    "refund": "Refund",
+    "reason": "Reason",
+    "simSuccess": "Simulate success",
+    "simFail": "Simulate failure",
+    "updated": "Payment updated",
+    "refundDone": "Refund processed",
+    "backToList": "Back to payments"
+  },
   "po": {
     "title": "Purchase Orders",
     "subtitle": "Issue and track purchase orders to vendors.",
@@ -107,6 +127,7 @@
     "submit": "Submit",
     "send": "Send to vendor",
     "acknowledge": "Mark acknowledged",
+    "pay": "Pay",
     "updated": "Purchase order updated",
     "backToList": "Back to purchase orders"
   },

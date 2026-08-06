@@ -1,0 +1,16 @@
+package com.payflow.payment.domain;
+
+/**
+ * CREATED -> PENDING -> AUTHORIZED -> CAPTURED -> SETTLED
+ * PENDING/AUTHORIZED -> FAILED ; CAPTURED -> PARTIALLY_REFUNDED -> REFUNDED.
+ */
+public enum PaymentStatus {
+    CREATED,
+    PENDING,
+    AUTHORIZED,
+    CAPTURED,
+    SETTLED,
+    FAILED,
+    PARTIALLY_REFUNDED,
+    REFUNDED
+}

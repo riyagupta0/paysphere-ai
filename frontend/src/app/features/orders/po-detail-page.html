@@ -28,6 +28,9 @@
       @if (p.status === 'SENT') {
         <p-button *appHasPermission="'PO_APPROVE'" [label]="'po.acknowledge' | t" severity="primary" (onClick)="act('acknowledge')" />
       }
+      @if (p.status === 'ACKNOWLEDGED' || p.status === 'APPROVED') {
+        <p-button *appHasPermission="'PAYMENT_CREATE'" [label]="'po.pay' | t" icon="pi pi-credit-card" severity="primary" (onClick)="pay()" />
+      }
     </div>
   </div>
 

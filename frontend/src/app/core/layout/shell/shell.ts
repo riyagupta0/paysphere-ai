@@ -76,7 +76,7 @@ export class Shell {
     { labelKey: 'nav.procurement', icon: ShoppingCart, route: '/app/purchase-requests', enabled: true },
     { labelKey: 'nav.rfq', icon: FileText, route: '/app/rfqs', enabled: true },
     { labelKey: 'nav.orders', icon: ClipboardList, route: '/app/purchase-orders', enabled: true },
-    { labelKey: 'nav.finance', icon: Wallet, route: '/app/finance', enabled: false },
+    { labelKey: 'nav.finance', icon: Wallet, route: '/app/payments', enabled: true },
     { labelKey: 'nav.inventory', icon: Boxes, route: '/app/inventory', enabled: false },
     { labelKey: 'nav.logistics', icon: Truck, route: '/app/logistics', enabled: false },
     { labelKey: 'nav.ai', icon: Bot, route: '/app/ai', enabled: false },
