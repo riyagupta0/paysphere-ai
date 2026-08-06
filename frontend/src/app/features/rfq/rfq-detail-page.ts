@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormArray, FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TableModule } from 'primeng/table';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
@@ -15,6 +15,7 @@ import { HasPermissionDirective } from '../../core/auth/has-permission.directive
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { RfqService, RfqDetail, CompareRow } from '../../core/rfq/rfq.service';
 import { VendorService } from '../../core/vendors/vendor.service';
+import { PurchaseOrderService } from '../../core/order/purchase-order.service';
 
 interface Option { label: string; value: string; }
 
@@ -31,6 +32,8 @@ export class RfqDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly service = inject(RfqService);
   private readonly vendors = inject(VendorService);
+  private readonly poService = inject(PurchaseOrderService);
+  private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
   private readonly toast = inject(MessageService);
   private readonly i18n = inject(TranslatePipe);
@@ -157,6 +160,18 @@ export class RfqDetailPage implements OnInit {
         this.toast.add({ severity: 'success', summary: this.i18n.transform('rfq.awarded') });
         this.load();
       },
+    });
+  }
+
+  /** After award, generate a purchase order from the accepted quotation. */
+  generatePo(): void {
+    const rfq = this.rfq();
+    const accepted = rfq?.quotations.find((q) => q.status === 'ACCEPTED');
+    if (!rfq || !accepted) {
+      return;
+    }
+    this.poService.fromQuotation(rfq.id, accepted.id).subscribe({
+      next: (po) => void this.router.navigate(['/app/purchase-orders', po.id]),
     });
   }
 }

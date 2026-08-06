@@ -24,6 +24,9 @@
       @if (r.status === 'PUBLISHED') {
         <p-button *appHasPermission="'RFQ_RESPOND'" [label]="'rfq.submitQuote' | t" [outlined]="true" icon="pi pi-send" (onClick)="openQuote()" />
       }
+      @if (r.status === 'AWARDED') {
+        <p-button *appHasPermission="'PO_CREATE'" [label]="'rfq.generatePo' | t" severity="primary" icon="pi pi-file" (onClick)="generatePo()" />
+      }
     </div>
   </div>
 

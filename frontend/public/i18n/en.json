@@ -53,6 +53,7 @@
     "catalog": "Catalog",
     "procurement": "Purchase Requests",
     "rfq": "RFQs",
+    "orders": "Purchase Orders",
     "vendors": "Vendors",
     "finance": "Finance",
     "inventory": "Inventory",
@@ -86,6 +87,28 @@
     "backToList": "Back to requests",
     "rejectTitle": "Reject request",
     "rejectReason": "Reason (required)"
+  },
+  "po": {
+    "title": "Purchase Orders",
+    "subtitle": "Issue and track purchase orders to vendors.",
+    "new": "New PO",
+    "none": "No purchase orders yet",
+    "noneHint": "Create a PO or generate one from an awarded RFQ.",
+    "number": "PO Number",
+    "vendor": "Vendor",
+    "itemDesc": "Description",
+    "qty": "Qty",
+    "unitPrice": "Unit price",
+    "tax": "Tax",
+    "shipping": "Shipping",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "addItem": "Add item",
+    "submit": "Submit",
+    "send": "Send to vendor",
+    "acknowledge": "Mark acknowledged",
+    "updated": "Purchase order updated",
+    "backToList": "Back to purchase orders"
   },
   "rfq": {
     "title": "RFQs",
@@ -122,6 +145,7 @@
     "bestPrice": "Best price",
     "award": "Award",
     "awarded": "RFQ awarded",
+    "generatePo": "Generate PO",
     "backToList": "Back to RFQs"
   },
   "vendors": {

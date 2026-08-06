@@ -1,0 +1,68 @@
+<a routerLink="/app/purchase-orders" class="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700">
+  <i class="pi pi-arrow-left text-xs"></i> {{ 'po.backToList' | t }}
+</a>
+
+@if (loading()) {
+  <app-loading-state [count]="6" />
+} @else if (po(); as p) {
+  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <div class="flex items-center gap-3">
+        <h1 class="text-xl font-semibold text-slate-900">{{ p.poNumber }}</h1>
+        <app-status-badge [status]="p.status" />
+      </div>
+      <p class="mt-1 text-sm text-slate-500">{{ p.vendorName }}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      @if (p.status === 'DRAFT') {
+        <p-button *appHasPermission="'PO_CREATE'" [label]="'po.submit' | t" severity="primary" (onClick)="act('submit')" />
+        <p-button *appHasPermission="'PO_CANCEL'" [label]="'common.cancel' | t" [outlined]="true" severity="danger" (onClick)="act('cancel')" />
+      }
+      @if (p.status === 'SUBMITTED') {
+        <p-button *appHasPermission="'PO_APPROVE'" [label]="'common.approve' | t" severity="success" (onClick)="act('approve')" />
+        <p-button *appHasPermission="'PO_CANCEL'" [label]="'common.cancel' | t" [outlined]="true" severity="danger" (onClick)="act('cancel')" />
+      }
+      @if (p.status === 'APPROVED') {
+        <p-button *appHasPermission="'PO_APPROVE'" [label]="'po.send' | t" severity="primary" (onClick)="act('send')" />
+      }
+      @if (p.status === 'SENT') {
+        <p-button *appHasPermission="'PO_APPROVE'" [label]="'po.acknowledge' | t" severity="primary" (onClick)="act('acknowledge')" />
+      }
+    </div>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-white p-5">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-slate-100 text-left text-slate-400">
+          <th class="pb-2 font-medium">{{ 'po.itemDesc' | t }}</th>
+          <th class="pb-2 text-right font-medium">{{ 'po.qty' | t }}</th>
+          <th class="pb-2 text-right font-medium">{{ 'po.unitPrice' | t }}</th>
+          <th class="pb-2 text-right font-medium">{{ 'po.tax' | t }}</th>
+          <th class="pb-2 text-right font-medium">{{ 'po.total' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of p.items; track item.id) {
+          <tr class="border-b border-slate-50">
+            <td class="py-2 text-slate-700">{{ item.description }}</td>
+            <td class="py-2 text-right text-slate-600">{{ item.quantity }}</td>
+            <td class="py-2 text-right text-slate-600">₹{{ item.unitPrice | number: '1.0-2' }}</td>
+            <td class="py-2 text-right text-slate-600">{{ item.taxRate }}%</td>
+            <td class="py-2 text-right font-medium text-slate-800">₹{{ item.lineTotal | number: '1.0-2' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div class="mt-4 flex justify-end">
+      <div class="w-64 space-y-1 text-sm">
+        <div class="flex justify-between text-slate-500"><span>{{ 'po.subtotal' | t }}</span><span>₹{{ p.subtotal | number: '1.0-2' }}</span></div>
+        <div class="flex justify-between text-slate-500"><span>{{ 'po.tax' | t }}</span><span>₹{{ p.tax | number: '1.0-2' }}</span></div>
+        <div class="flex justify-between text-slate-500"><span>{{ 'po.shipping' | t }}</span><span>₹{{ p.shipping | number: '1.0-2' }}</span></div>
+        <div class="flex justify-between border-t border-slate-100 pt-1 text-base font-semibold text-slate-900">
+          <span>{{ 'po.total' | t }}</span><span>₹{{ p.total | number: '1.0-2' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+}
