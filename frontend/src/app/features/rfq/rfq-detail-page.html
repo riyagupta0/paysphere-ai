@@ -1,0 +1,159 @@
+<a routerLink="/app/rfqs" class="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700">
+  <i class="pi pi-arrow-left text-xs"></i> {{ 'rfq.backToList' | t }}
+</a>
+
+@if (loading()) {
+  <app-loading-state [count]="6" />
+} @else if (rfq(); as r) {
+  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <div class="flex items-center gap-3">
+        <h1 class="text-xl font-semibold text-slate-900">{{ r.title }}</h1>
+        <app-status-badge [status]="r.status" />
+      </div>
+      <p class="mt-1 font-mono text-xs text-slate-400">{{ r.rfqNumber }}
+        @if (r.deliveryLocation) { · {{ r.deliveryLocation }} }</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      @if (r.status === 'DRAFT' || r.status === 'PUBLISHED') {
+        <p-button *appHasPermission="'RFQ_CREATE'" [label]="'rfq.invite' | t" [outlined]="true" icon="pi pi-users" (onClick)="openInvite()" />
+      }
+      @if (r.status === 'DRAFT') {
+        <p-button *appHasPermission="'RFQ_PUBLISH'" [label]="'rfq.publish' | t" severity="primary" (onClick)="publish()" />
+      }
+      @if (r.status === 'PUBLISHED') {
+        <p-button *appHasPermission="'RFQ_RESPOND'" [label]="'rfq.submitQuote' | t" [outlined]="true" icon="pi pi-send" (onClick)="openQuote()" />
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <!-- Items -->
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <h2 class="mb-3 text-base font-semibold text-slate-800">{{ 'rfq.items' | t }}</h2>
+      <ul class="space-y-2 text-sm">
+        @for (item of r.items; track item.id) {
+          <li class="flex justify-between border-b border-slate-50 pb-2">
+            <span class="text-slate-700">{{ item.description }}</span>
+            <span class="text-slate-500">×{{ item.quantity }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Invited vendors -->
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <h2 class="mb-3 text-base font-semibold text-slate-800">{{ 'rfq.invitedVendors' | t }}</h2>
+      @if (r.vendors.length === 0) {
+        <p class="text-sm text-slate-400">{{ 'rfq.noVendors' | t }}</p>
+      } @else {
+        <ul class="space-y-2 text-sm">
+          @for (v of r.vendors; track v.vendorId) {
+            <li class="flex items-center justify-between">
+              <span class="text-slate-700">{{ v.vendorName }}</span>
+              <app-status-badge [status]="v.status" />
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <!-- Summary -->
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <h2 class="mb-3 text-base font-semibold text-slate-800">{{ 'rfq.quotationsReceived' | t }}</h2>
+      <div class="text-3xl font-semibold text-slate-900">{{ r.quotations.length }}</div>
+      <p class="mt-1 text-sm text-slate-400">{{ 'rfq.fromInvited' | t }}</p>
+    </div>
+  </div>
+
+  <!-- Comparison -->
+  @if (compareRows().length > 0) {
+    <div class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div class="border-b border-slate-100 px-5 py-3">
+        <h2 class="text-base font-semibold text-slate-800">{{ 'rfq.comparison' | t }}</h2>
+      </div>
+      <p-table [value]="compareRows()" styleClass="p-datatable-sm" [tableStyle]="{ 'min-width': '48rem' }">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>{{ 'rfq.vendor' | t }}</th>
+            <th class="text-right">{{ 'rfq.rating' | t }}</th>
+            <th class="text-right">{{ 'rfq.onTime' | t }}</th>
+            <th class="text-right">{{ 'rfq.lead' | t }}</th>
+            <th class="text-right">{{ 'rfq.total' | t }}</th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-row>
+          <tr [class.bg-emerald-50]="row.lowestTotal">
+            <td class="font-medium text-slate-800">
+              {{ row.vendorName }}
+              @if (row.lowestTotal) { <span class="ml-2 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">{{ 'rfq.bestPrice' | t }}</span> }
+            </td>
+            <td class="text-right text-slate-600">★ {{ row.rating }}</td>
+            <td class="text-right text-slate-600">{{ row.onTimeDeliveryRate }}%</td>
+            <td class="text-right text-slate-600">{{ row.maxLeadDays }}d</td>
+            <td class="text-right font-semibold text-slate-900">₹{{ row.total | number: '1.0-2' }}</td>
+            <td class="text-right">
+              @if (r.status === 'PUBLISHED') {
+                <p-button *appHasPermission="'RFQ_COMPARE'" [label]="'rfq.award' | t" size="small" severity="success" (onClick)="award(row)" />
+              }
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  }
+}
+
+<!-- Invite dialog -->
+<p-dialog [header]="'rfq.invite' | t" [visible]="inviteVisible()" (visibleChange)="inviteVisible.set($event)"
+  [modal]="true" [style]="{ width: '28rem' }">
+  <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'rfq.selectVendors' | t }}</label>
+  <p-multiselect [options]="approvedVendors()" [(ngModel)]="inviteSelection" optionLabel="label" optionValue="value"
+    [filter]="true" styleClass="w-full" [placeholder]="'rfq.selectVendors' | t" />
+  <div class="mt-4 flex justify-end gap-2">
+    <p-button type="button" [label]="'common.cancel' | t" [text]="true" (onClick)="inviteVisible.set(false)" />
+    <p-button type="button" [label]="'rfq.invite' | t" severity="primary" (onClick)="confirmInvite()" />
+  </div>
+</p-dialog>
+
+<!-- Quotation dialog -->
+<p-dialog [header]="'rfq.submitQuote' | t" [visible]="quoteVisible()" (visibleChange)="quoteVisible.set($event)"
+  [modal]="true" [style]="{ width: '40rem' }">
+  <form [formGroup]="quoteForm" (ngSubmit)="submitQuote()" class="space-y-4">
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'rfq.vendor' | t }}</label>
+        <p-select formControlName="vendorId" [options]="approvedVendors()" optionLabel="label" optionValue="value"
+          [placeholder]="'catalog.selectVendor' | t" styleClass="w-full" />
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'rfq.shipping' | t }} (₹)</label>
+        <p-inputnumber formControlName="shipping" [min]="0" styleClass="w-full" inputStyleClass="w-full" />
+      </div>
+    </div>
+    <div formArrayName="lines" class="space-y-2">
+      @for (line of quoteLines.controls; track $index) {
+        <div [formGroupName]="$index" class="flex items-end gap-2">
+          <input formControlName="description" class="flex-1 rounded border border-slate-200 px-2 py-1 text-sm text-slate-500" />
+          <div class="w-28">
+            <label class="text-[10px] text-slate-400">{{ 'rfq.unitPrice' | t }}</label>
+            <p-inputnumber formControlName="unitPrice" [min]="0" styleClass="w-full" inputStyleClass="w-full" />
+          </div>
+          <div class="w-20">
+            <label class="text-[10px] text-slate-400">{{ 'rfq.tax' | t }}%</label>
+            <p-inputnumber formControlName="taxRate" [min]="0" [max]="100" styleClass="w-full" inputStyleClass="w-full" />
+          </div>
+          <div class="w-20">
+            <label class="text-[10px] text-slate-400">{{ 'rfq.lead' | t }}</label>
+            <p-inputnumber formControlName="leadDays" [min]="0" styleClass="w-full" inputStyleClass="w-full" />
+          </div>
+        </div>
+      }
+    </div>
+    <div class="flex justify-end gap-2 pt-2">
+      <p-button type="button" [label]="'common.cancel' | t" [text]="true" (onClick)="quoteVisible.set(false)" />
+      <p-button type="submit" [label]="'rfq.submitQuote' | t" severity="primary" />
+    </div>
+  </form>
+</p-dialog>

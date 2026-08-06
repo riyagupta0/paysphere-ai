@@ -53,6 +53,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/procurement/purchase-request-detail-page').then((m) => m.PurchaseRequestDetailPage),
       },
+      {
+        path: 'rfqs',
+        loadComponent: () => import('./features/rfq/rfq-list-page').then((m) => m.RfqListPage),
+      },
+      {
+        path: 'rfqs/:id',
+        loadComponent: () => import('./features/rfq/rfq-detail-page').then((m) => m.RfqDetailPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },
