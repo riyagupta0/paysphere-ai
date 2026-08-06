@@ -43,6 +43,16 @@ export const routes: Routes = [
         path: 'catalog',
         loadComponent: () => import('./features/catalog/catalog-page').then((m) => m.CatalogPage),
       },
+      {
+        path: 'purchase-requests',
+        loadComponent: () =>
+          import('./features/procurement/purchase-requests-page').then((m) => m.PurchaseRequestsPage),
+      },
+      {
+        path: 'purchase-requests/:id',
+        loadComponent: () =>
+          import('./features/procurement/purchase-request-detail-page').then((m) => m.PurchaseRequestDetailPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

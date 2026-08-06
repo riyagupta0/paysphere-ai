@@ -1,0 +1,102 @@
+<a routerLink="/app/purchase-requests" class="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700">
+  <i class="pi pi-arrow-left text-xs"></i> {{ 'pr.backToList' | t }}
+</a>
+
+@if (loading()) {
+  <app-loading-state [count]="6" />
+} @else if (pr(); as p) {
+  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <div class="flex items-center gap-3">
+        <h1 class="text-xl font-semibold text-slate-900">{{ p.title }}</h1>
+        <app-status-badge [status]="p.status" />
+      </div>
+      @if (p.justification) { <p class="mt-1 text-sm text-slate-500">{{ p.justification }}</p> }
+    </div>
+    <div class="flex items-center gap-2">
+      @if (p.status === 'DRAFT') {
+        <p-button *appHasPermission="'PURCHASE_REQUEST_CREATE'" [label]="'pr.submit' | t" severity="primary" (onClick)="submit()" />
+      }
+      @if (p.status === 'SUBMITTED') {
+        <p-button *appHasPermission="'PURCHASE_REQUEST_APPROVE'" [label]="'common.approve' | t" severity="success" (onClick)="approve()" />
+        <p-button *appHasPermission="'PURCHASE_REQUEST_REJECT'" [label]="'common.reject' | t" severity="danger" [outlined]="true" (onClick)="openReject()" />
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <!-- Items -->
+    <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-white p-5">
+      <h2 class="mb-3 text-base font-semibold text-slate-800">{{ 'pr.items' | t }}</h2>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-slate-100 text-left text-slate-400">
+            <th class="pb-2 font-medium">{{ 'pr.itemDesc' | t }}</th>
+            <th class="pb-2 text-right font-medium">{{ 'pr.qty' | t }}</th>
+            <th class="pb-2 text-right font-medium">{{ 'pr.unitPrice' | t }}</th>
+            <th class="pb-2 text-right font-medium">{{ 'pr.total' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of p.items; track item.id) {
+            <tr class="border-b border-slate-50">
+              <td class="py-2 text-slate-700">{{ item.description }}</td>
+              <td class="py-2 text-right text-slate-600">{{ item.quantity }}</td>
+              <td class="py-2 text-right text-slate-600">₹{{ item.estimatedUnitPrice | number: '1.0-2' }}</td>
+              <td class="py-2 text-right font-medium text-slate-800">₹{{ item.lineTotal | number: '1.0-2' }}</td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="pt-3 text-right text-sm font-medium text-slate-500">{{ 'pr.total' | t }}</td>
+            <td class="pt-3 text-right text-base font-semibold text-slate-900">₹{{ p.totalEstimate | number: '1.0-2' }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Approval timeline -->
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <h2 class="mb-3 text-base font-semibold text-slate-800">{{ 'pr.approvals' | t }}</h2>
+      @if (p.approvalSteps.length === 0) {
+        <p class="text-sm text-slate-400">{{ 'pr.noApprovals' | t }}</p>
+      } @else {
+        <ol class="space-y-4">
+          @for (step of p.approvalSteps; track step.stepOrder) {
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
+                [class.bg-emerald-100]="step.status === 'APPROVED'"
+                [class.text-emerald-700]="step.status === 'APPROVED'"
+                [class.bg-rose-100]="step.status === 'REJECTED'"
+                [class.text-rose-700]="step.status === 'REJECTED'"
+                [class.bg-slate-100]="step.status === 'PENDING'"
+                [class.text-slate-500]="step.status === 'PENDING'">
+                {{ step.stepOrder }}
+              </span>
+              <div>
+                <div class="text-sm font-medium text-slate-700">{{ step.requiredRole }}</div>
+                <app-status-badge [status]="step.status" />
+                @if (step.reason) { <div class="mt-1 text-xs text-rose-500">{{ step.reason }}</div> }
+              </div>
+            </li>
+          }
+        </ol>
+      }
+    </div>
+  </div>
+}
+
+<p-dialog [header]="'pr.rejectTitle' | t" [visible]="rejectVisible()" (visibleChange)="rejectVisible.set($event)"
+  [modal]="true" [style]="{ width: '28rem' }">
+  <form [formGroup]="rejectForm" (ngSubmit)="confirmReject()" class="space-y-3">
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700">{{ 'pr.rejectReason' | t }}</label>
+      <input pInputText formControlName="reason" class="w-full" />
+    </div>
+    <div class="flex justify-end gap-2">
+      <p-button type="button" [label]="'common.cancel' | t" [text]="true" (onClick)="rejectVisible.set(false)" />
+      <p-button type="submit" [label]="'common.reject' | t" severity="danger" />
+    </div>
+  </form>
+</p-dialog>

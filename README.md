@@ -125,7 +125,7 @@ Delivered incrementally. Current status:
 - [x] **Phase 2** — Auth & RBAC: users/roles/permissions, BCrypt, JWT access tokens, refresh-token rotation + revocation, account status + lockout, `@PreAuthorize` method security; Angular login + token interceptor + route/permission guards; seeded demo accounts
 - [x] **Phase 3** — Multi-tenancy: organizations, departments, memberships; tenant context from the signed JWT (never client input); org registration + switching; cross-tenant isolation tests; Angular register page, org switcher, organization/departments screen
 - [x] **Phase 4** — Vendors + catalog: vendor onboarding/approval/scoring, global category tree, products (price/tax/MOQ/lead-time/warranty), PostgreSQL full-text search behind an abstraction, approval state machines, synthetic seed data (vendors + products), Angular vendors + catalog screens
-- [ ] Phase 5 — Purchase requests + approval
+- [x] **Phase 5** — Purchase requests + configurable multi-step approval workflow (amount tiers → ordered approver roles), audit-log foundation, PR lifecycle state machine, reject-with-reason; Angular PR list + create + detail with approval timeline
 - [ ] Phase 6 — RFQ + quotations + comparison
 - [ ] Phase 7 — Purchase orders
 - [ ] Phase 8–9 — Payments (Mock + Razorpay Test, webhooks, idempotency, refunds)
